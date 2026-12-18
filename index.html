@@ -105,7 +105,7 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap;
 @keyframes dealIn{from{transform:translateY(-120px) scale(.7);opacity:0}}
 
 /* ---------- Ortadaki el ---------- */
-#trick{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:calc(var(--cw)*3.4);height:calc(var(--ch)*2.35);z-index:1}
+#trick{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:calc(var(--cw)*3.4);height:calc(var(--ch)*2.35);z-index:1}
 .slot{position:absolute;transform:translate(-50%,-50%)}
 #slot-0{left:50%;top:76%} #slot-2{left:50%;top:24%}
 #slot-3{left:18%;top:50%} #slot-1{left:82%;top:50%}
@@ -200,16 +200,41 @@ table.res td:first-child,table.res th:first-child{text-align:left}
 .netmsg.ok{color:#8fe0b4}.netmsg.err{color:#ff8a8f}
 .tabs{margin-bottom:6px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8fe0b4;margin-right:6px;box-shadow:0 0 8px #8fe0b4}
-.backs.open{--cw:clamp(30px,3.4vw,48px);--ch:calc(var(--cw)*1.42)}
+.backs.open{--cw:clamp(58px,6.2vw,86px);--ch:calc(var(--cw)*1.42)}
 .backs.open .card{box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.13);transition:transform .15s,filter .15s}
-.seat.north .backs.open .card+.card{margin-left:calc(var(--cw)*-0.5)}
-.seat.west .backs.open .card+.card,.seat.east .backs.open .card+.card{margin-top:calc(var(--ch)*-0.68)}
+.backs.open .card .ix{font-size:calc(var(--cw)*.27)}
 .backs.open .card .mid{display:none}
-.backs.open .card.playable{cursor:pointer;box-shadow:0 0 0 2px var(--gold),0 4px 12px rgba(0,0,0,.5)}
-.seat.north .backs.open .card.playable:hover{transform:translateY(8px)}
-.seat.west .backs.open .card.playable:hover{transform:translateX(10px)}
-.seat.east .backs.open .card.playable:hover{transform:translateX(-10px)}
+.seat.north .backs.open .card+.card{margin-left:calc(var(--cw)*-0.45)}
+.seat.west .backs.open,.seat.east .backs.open{flex-direction:column}
+.seat.east .backs.open{align-items:flex-end}
+.backs.open .drow{display:flex}
+.backs.open .drow+.drow{margin-top:calc(var(--ch)*-0.52)}
+.backs.open .drow .card+.card{margin-left:calc(var(--cw)*-0.45)}
+.backs.open .card.playable{cursor:pointer;box-shadow:0 0 0 2px var(--gold),0 4px 12px rgba(0,0,0,.5);position:relative;z-index:1}
+.seat.north .backs.open .card.playable:hover{transform:translateY(10px)}
+.seat.west .backs.open .card.playable:hover{transform:translateX(12px)}
+.seat.east .backs.open .card.playable:hover{transform:translateX(-12px)}
 .backs.open .card.illegal{filter:brightness(.55) saturate(.6)}
+
+#emoBtn{position:absolute;left:26px;bottom:22px;z-index:6;width:48px;height:48px;border-radius:50%;font-size:24px;padding:0;
+  background:rgba(10,25,17,.8);border:1px solid rgba(227,194,122,.4);cursor:pointer;transition:.15s;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#emoBtn:hover{transform:scale(1.08);border-color:var(--gold)}
+#emoPanel{position:absolute;left:26px;bottom:80px;z-index:7;display:none;width:min(300px,80vw);padding:8px;
+  background:rgba(20,14,9,.95);border:1px solid var(--gold2);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+#emoPanel.show{display:block;animation:pop .15s ease-out}
+#emoPanel button{font-size:28px;background:none;border:0;border-radius:10px;padding:6px;cursor:pointer;line-height:1}
+#emoPanel button:hover{background:rgba(227,194,122,.18);transform:scale(1.15)}
+.emo{position:absolute;left:50%;top:0;font-size:52px;line-height:1;pointer-events:none;z-index:20;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:emoPop 2.6s ease-out forwards}
+.seat.north .emo{left:auto;right:-70px;top:40px}
+@keyframes emoPop{0%{transform:translate(-50%,-30%) scale(.2);opacity:0}12%{transform:translate(-50%,-70%) scale(1.25);opacity:1}
+  22%{transform:translate(-50%,-65%) scale(1)}80%{opacity:1;transform:translate(-50%,-95%) scale(1)}100%{opacity:0;transform:translate(-50%,-120%) scale(.9)}}
+
+#emoPanel .egrid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding-bottom:6px;border-bottom:1px solid rgba(227,194,122,.2);margin-bottom:6px}
+#emoPanel .plist{display:flex;flex-direction:column;gap:3px;max-height:40vh;overflow:auto}
+#emoPanel .plist button{font-size:14px;text-align:left;color:#f3ead7;padding:7px 10px;background:rgba(255,255,255,.04)}
+#emoPanel .plist button:hover{transform:none;background:rgba(227,194,122,.18)}
+.bubble{max-width:240px;white-space:normal;text-align:center}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 </head>
@@ -229,6 +254,7 @@ table.res td:first-child,table.res th:first-child{text-align:left}
   <div id="tableWrap">
     <div id="table">
       <div id="scorebox"></div>
+      <button id="emoBtn" class="hide" title="Tepki gönder">😊</button><div id="emoPanel"></div>
       <div id="trick">
         <div id="trumpMark"></div>
         <div class="slot" id="slot-0"></div><div class="slot" id="slot-1"></div>
@@ -265,6 +291,10 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cleanName=s=>String(s||'').replace(/[<>&"'`]/g,'').trim().slice(0,14);
 const team=p=>p%2;
+const EMOJIS=['😂','😄','😎','👏','🔥','🤔','😱','😢','😡','🙏'];
+const PHRASES=['☕ Çay söyledim, içer misin?','🚬 Sigaraya çıkıyorum, 5 dk mola','⏳ Hadi oyna artık!','✅ Geldim, devam',
+  '👏 Helal olsun!','😅 Batırdın bizi','🍀 Şanslısın bugün','💪 Kozları çek!','🤝 İyi oyundu','🔁 Bir el daha?'];
+let lastEmo=0;
 
 let NAMES=['Sen','Murat','Elif','Ahmet'];
 let G=null, V=null, token=0;
@@ -623,10 +653,10 @@ function cardEl(c,extra=''){
   return d;
 }
 function setStatus(t){$('#status').textContent=t;}
-function bubble(ps,text){
+function bubble(ps,text,ms=1900){
   const el=$('#plate-'+ps+' .bubble');if(!el)return;
   el.textContent=text;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
-  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1900);
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),ms);
 }
 function applyEv(e){
   if(!V)return;
@@ -637,6 +667,11 @@ function applyEv(e){
     for(let i=0;i<4;i++){const c=$('#slot-'+i+' .card');if(c){c.className=c.className.replace(/enter-\w+/,'');void c.offsetWidth;c.classList.add('go','to-'+POS_CLS[pos(e.p)]);}}
   }
   else if(e.k==='clear'){for(let i=0;i<4;i++)$('#slot-'+i).innerHTML='';}
+  else if(e.k==='msg'&&PHRASES[e.i])bubble(pos(e.p),PHRASES[e.i],4000);
+  else if(e.k==='emo'&&EMOJIS.includes(e.e)){
+    const seat=$('#seat-'+pos(e.p)),d=document.createElement('div');
+    d.className='emo';d.textContent=e.e;seat.appendChild(d);setTimeout(()=>d.remove(),2600);
+  }
 }
 
 function render(){
@@ -646,6 +681,8 @@ function render(){
   const tm=document.querySelector('.modal.trumpm');
   if(V.asking==='trump'){if(!tm&&!infoOpen)showTrumpModal();}
   else if(tm)closeModal();
+  const online=V.humans.filter(Boolean).length>1;
+  $('#emoBtn').classList.toggle('hide',!online);if(!online)$('#emoPanel').classList.remove('show');
   const nb=$('#newBtn');nb.textContent=NET.role==='guest'?'Odadan çık':'Yeni Oyun';
 }
 function renderInfo(){
@@ -680,9 +717,14 @@ function renderBacks(){
     if(p===V.dummy&&V.dummyHand){
       b.classList.add('open');b.dataset.mode='open';b.innerHTML='';
       const mine=V.asking==='card'&&V.actSeat===p,legal=mine?new Set(V.legal):null;
-      V.dummyHand.forEach(c=>{const el=cardEl(c);
+      const mk=c=>{const el=cardEl(c);
         if(mine){if(legal.has(key(c))){el.classList.add('playable');el.onclick=()=>act('card',{s:c.s,r:c.r});}else el.classList.add('illegal');}
-        b.appendChild(el);});
+        return el;};
+      if(ps===2)V.dummyHand.forEach(c=>b.appendChild(mk(c)));
+      else for(let s=0;s<4;s++){                       // yanlarda her renk ayrı sıra
+        const cs=V.dummyHand.filter(c=>c.s===s);if(!cs.length)continue;
+        const row=document.createElement('div');row.className='drow';cs.forEach(c=>row.appendChild(mk(c)));b.appendChild(row);
+      }
       continue;
     }
     if(b.dataset.mode==='open'){b.classList.remove('open');b.dataset.mode='';b.innerHTML='';}
@@ -907,6 +949,8 @@ function hostOnData(d){
       say(me=>me===G.friendSeat?'Oyuna geri döndün':`${NET.friendName} oyuna döndü`);
     }
   }else if(d.t==='act')handleRemoteAct(d.what,d.val);
+  else if(d.t==='emo'&&G&&G.friendSeat!=null&&EMOJIS.includes(d.e))applyEv({k:'emo',p:G.friendSeat,e:d.e});
+  else if(d.t==='msg'&&G&&G.friendSeat!=null&&PHRASES[d.i])applyEv({k:'msg',p:G.friendSeat,i:d.i});
 }
 function handleRemoteAct(what,val){
   if(!remotePending||remotePending.what!==what||!G)return;
@@ -963,6 +1007,7 @@ function guestOnData(d,cb){
 function guestLost(msg){
   const m=msg||'Ev sahibiyle bağlantı koptu.';
   leaveNet();V=null;mainModal=null;infoOpen=false;
+  $('#emoBtn').classList.add('hide');$('#emoPanel').classList.remove('show');
   setStatus('Bağlantı yok');
   openModal(`<h2>Bağlantı kesildi</h2><p>${esc(m)}</p><div class="actions"><button class="btn primary" id="toMenu">Ana menü</button></div>`);
   $('#toMenu').onclick=showStart;
@@ -1062,6 +1107,24 @@ $('#newBtn').onclick=()=>{
   showStart();
 };
 $('#rulesBtn').onclick=showRules;
+function sendEmoji(e){
+  const now=Date.now();if(now-lastEmo<800||!V)return;lastEmo=now;
+  $('#emoPanel').classList.remove('show');
+  if(NET.role==='guest'){if(NET.conn&&NET.conn.open)NET.conn.send({t:'emo',e});applyEv({k:'emo',p:V.me,e});}
+  else ev({k:'emo',p:0,e});
+}
+function sendPhrase(i){
+  const now=Date.now();if(now-lastEmo<800||!V)return;lastEmo=now;
+  $('#emoPanel').classList.remove('show');
+  if(NET.role==='guest'){if(NET.conn&&NET.conn.open)NET.conn.send({t:'msg',i});applyEv({k:'msg',p:V.me,i});}
+  else ev({k:'msg',p:0,i});
+}
+$('#emoPanel').innerHTML=`<div class="egrid">${EMOJIS.map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>
+  <div class="plist">${PHRASES.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+$('#emoPanel').querySelectorAll('.egrid button').forEach(b=>b.onclick=()=>sendEmoji(b.dataset.e));
+$('#emoPanel').querySelectorAll('.plist button').forEach(b=>b.onclick=()=>sendPhrase(+b.dataset.i));
+$('#emoBtn').onclick=e=>{e.stopPropagation();$('#emoPanel').classList.toggle('show');};
+document.addEventListener('click',e=>{if(!e.target.closest('#emoPanel,#emoBtn'))$('#emoPanel').classList.remove('show');});
 window.addEventListener('resize',()=>{if(V)renderHand();});
 showStart();
 
